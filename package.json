@@ -1,0 +1,207 @@
+{
+  "name": "kiro-cursor-bridge",
+  "displayName": "Kiro Bridge · 原生模型中转",
+  "description": "将 Kiro 模型接入 Cursor 原生聊天与 Agent 工作流，支持本地网关、工具调用和可恢复的原生适配。",
+  "version": "0.4.3",
+  "publisher": "local-toolbox",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./src/extension.cjs",
+  "activationEvents": [
+    "*"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "kiroBridge.open",
+        "title": "Kiro Bridge：打开控制面板"
+      },
+      {
+        "command": "kiroBridge.import",
+        "title": "Kiro Bridge：导入账号 JSON"
+      },
+      {
+        "command": "kiroBridge.select",
+        "title": "Kiro Bridge：切换账号"
+      },
+      {
+        "command": "kiroBridge.models",
+        "title": "Kiro Bridge：刷新模型列表"
+      },
+      {
+        "command": "kiroBridge.addModel",
+        "title": "Kiro Bridge：手动添加模型 ID"
+      },
+      {
+        "command": "kiroBridge.test",
+        "title": "Kiro Bridge：测试当前账号"
+      },
+      {
+        "command": "kiroBridge.enable",
+        "title": "Kiro Bridge：启用原生接入"
+      },
+      {
+        "command": "kiroBridge.disable",
+        "title": "Kiro Bridge：关闭并恢复原生接入"
+      },
+      {
+        "command": "kiroBridge.remove",
+        "title": "Kiro Bridge：删除账号"
+      },
+      {
+        "command": "kiroBridge.logs",
+        "title": "Kiro Bridge：查看日志"
+      },
+      {
+        "command": "kiroBridge.diagnose",
+        "title": "Kiro Bridge：环境自检"
+      },
+      {
+        "command": "kiroBridge.exportDiagnostics",
+        "title": "Kiro Bridge：导出诊断（不含凭据）"
+      },
+      {
+        "command": "kiroBridge.injectModels",
+        "title": "Kiro Bridge：手动注入模型到选择器"
+      },
+      {
+        "command": "kiroBridge.rules",
+        "title": "Kiro Bridge：管理规则包"
+      },
+      {
+        "command": "kiroBridge.setBraveKey",
+        "title": "Kiro Bridge：设置 Brave 搜索 API Key"
+      },
+      {
+        "command": "kiroBridge.openSharedLog",
+        "title": "Kiro Bridge：打开共享日志"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kiroBridge",
+          "title": "Kiro Bridge",
+          "icon": "assets/bridge.svg"
+        }
+      ]
+    },
+    "views": {
+      "kiroBridge": [
+        {
+          "type": "webview",
+          "id": "kiroBridge.control",
+          "name": "Kiro Bridge"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Kiro Bridge",
+      "properties": {
+        "kiroBridge.port": {
+          "type": "number",
+          "default": 28742,
+          "minimum": 1024,
+          "maximum": 65535,
+          "scope": "application",
+          "description": "扩展内部中转端口。修改后需重新启用原生接入。"
+        },
+        "kiroBridge.proxy": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Kiro 上游网络代理（http:// 或 https://）。留空使用 Cursor 的 http.proxy。不要在此填入账号 Token。"
+        },
+        "kiroBridge.region": {
+          "type": "string",
+          "default": "us-east-1",
+          "scope": "application",
+          "pattern": "^[a-z]{2}-[a-z]+-[0-9]$",
+          "description": "缺少区域信息时使用的 Kiro 区域，优先采用账号 profileArn 中的区域。"
+        },
+        "kiroBridge.webSearch.provider": {
+          "type": "string",
+          "enum": [
+            "engines",
+            "brave",
+            "searxng",
+            "off"
+          ],
+          "default": "engines",
+          "scope": "application",
+          "enumDescriptions": [
+            "直接查询公开搜索引擎（无需 Key，结果合并排序）",
+            "Brave Search API（需要 API Key）",
+            "自建 SearXNG 实例",
+            "关闭网页搜索"
+          ],
+          "description": "Kiro 模型的网页搜索方式。搜索词会发送给所选的搜索服务。“engines”通过解析搜索结果页实现，搜索引擎改版或限流时个别引擎会失效，插件会自动暂停被限流的引擎。"
+        },
+        "kiroBridge.webSearch.searxngUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "SearXNG 实例地址，例如 http://127.0.0.1:8888。实例需要启用 JSON 输出格式。"
+        },
+        "kiroBridge.webSearch.engines": {
+          "type": "array",
+          "default": [],
+          "scope": "application",
+          "items": {
+            "type": "string",
+            "enum": [
+              "bing",
+              "duckduckgo",
+              "sogou",
+              "so360"
+            ]
+          },
+          "description": "“engines”模式使用的搜索引擎，留空表示全部（Bing、DuckDuckGo、搜狗、360 搜索）。"
+        },
+        "kiroBridge.web.requireApproval": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "网页搜索和抓取前，先弹出 Cursor 原生的确认卡片，由你允许后再联网。实验性：如果卡片没有出现，2 分钟后这次请求会被视为未允许。"
+        },
+        "kiroBridge.nativeLoop": {
+          "type": "boolean",
+          "default": true,
+          "description": "让 Cursor 的原生 Agent 循环直接使用 Kiro 模型：工具、审批、子代理、后台命令都由 Cursor 自己执行。",
+          "markdownDescription": "Kiro Bridge 接管 Cursor 的本地 Agent 循环。关闭后只能走旧的中转路径。"
+        },
+        "kiroBridge.gateway.anthropicDialect": {
+          "type": "boolean",
+          "default": false,
+          "description": "Cursor 依据 provider 的 baseUrl 是否以 /messages 结尾来选择协议。开启后思考块和工具调用按 Anthropic 语义传输，需要重启窗口生效。",
+          "markdownDescription": "模型网关的线协议：关闭走 OpenAI Chat Completions，开启走 Anthropic Messages。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "package": "python scripts/package.py",
+    "check:cursor": "node scripts/check-cursor.cjs"
+  },
+  "dependencies": {
+    "https-proxy-agent": "7.0.6"
+  },
+  "devDependencies": {
+    "@bufbuild/protobuf": "1.10.1"
+  }
+}

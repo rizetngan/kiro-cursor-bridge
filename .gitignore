@@ -1,0 +1,13 @@
+node_modules/
+.cache/
+dist/
+coverage/
+outputs/
+.env
+.env.*
+*.log
+*.vsix
+*.zip
+*.sha256
+.DS_Store
+Thumbs.db
