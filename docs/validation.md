@@ -10,6 +10,7 @@
 | Check | Result |
 |---|---:|
 | Node test cases | 153 passed |
+| GitHub Actions | Windows · Node 22 passed |
 | Failed | 0 |
 | Skipped | 0 |
 | Cursor protobuf schema definitions extracted | 9,756 |
