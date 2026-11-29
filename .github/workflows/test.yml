@@ -28,3 +28,5 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Run tests
         run: npm test
+      - name: Build release artifacts with tracked files only
+        run: npm run package
