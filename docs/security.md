@@ -2,12 +2,23 @@
 
 ## Credentials and local data
 
-- Kiro account credentials are stored through Cursor SecretStorage.
+- Kiro account credentials are supplied by each user from their own Kiro account.
 - Account JSON is parsed and validated before import.
-- Local conversation history is encrypted with AES-256-GCM.
+- Access tokens, refresh tokens, client secrets and the active-account selection are stored through Cursor SecretStorage on the user's machine.
+- These credentials are user-owned local data. They are not copied into the project repository, source archive, VSIX package or project-maintainer systems.
+- Authentication credentials are sent to Kiro service endpoints for the user's own model requests; the project does not operate a hosted credential relay.
+- Local conversation history is encrypted with AES-256-GCM in the user's extension storage.
 - The local gateway binds to <code>127.0.0.1</code>; it is not intended to be reachable from the LAN.
 - Requests to the local gateway require an installation-specific bearer token.
 - Logs avoid recording access tokens, refresh tokens, prompts and file contents.
+
+## Repository and release boundary
+
+- README account JSON is a format example with placeholder values only.
+- Automated tests use synthetic credentials such as <code>aoa-unit-test-only</code> and <code>aor-unit-test-only</code>; they are not valid Kiro credentials.
+- The .gitignore file excludes common account exports, credential files, private keys, local databases and diagnostic exports.
+- The release packager reads Git-tracked files only. It refuses to create artifacts if tracked files use known credential-export, private-key, certificate or local-database filenames.
+- The GitHub Actions Gitleaks workflow scans the full Git history on pushes, pull requests and a daily schedule. A finding must be treated as a credential exposure: revoke or rotate the affected credential, then follow the repository's incident response process. Removing the value in a later commit does not make the old value safe.
 
 ## Cursor application changes
 
