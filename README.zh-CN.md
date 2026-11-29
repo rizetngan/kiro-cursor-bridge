@@ -128,7 +128,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1 -Versi
 ]
 ~~~
 
-凭据保存在 Cursor SecretStorage。不要将真实账号 JSON、Token 或诊断文件提交到 GitHub。
+凭据保存在用户自己的 Cursor SecretStorage。上面的账号数据仅为占位示例，测试使用虚构凭据。真实账号 JSON、Token 和诊断文件绝不能提交到 GitHub 或打入发布包。
 
 ## 恢复原始 Cursor
 
@@ -157,7 +157,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1 -Versi
 
 ## 安全机制
 
-- Kiro 凭据使用 Cursor SecretStorage 保存。
+- 用户自行导入的 Kiro 凭据只保存在本机 Cursor SecretStorage，不进入项目仓库或发布包。
 - 本机网关只监听 <code>127.0.0.1</code>，并要求每次安装独立的 Bearer Token。
 - 本地会话历史使用 AES-256-GCM 加密。
 - 日志和诊断导出会脱敏凭据、邮箱和用户目录路径。
