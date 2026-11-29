@@ -21,13 +21,18 @@
 > **v0.4.3 兼容性预览版。** 0.4.x 开发记录中的历史基线为 Cursor 3.28.7。当前 Cursor 3.32.4 已缺失四处必要的内部接入锚点，Kiro Bridge 会识别并拒绝修改安装文件。暂时不要在 Cursor 3.32.4 上安装或启用 v0.4.3。
 
 <p align="center">
-<img src="docs/images/account-panel.png" width="96%" alt="Kiro Bridge 账号管理面板">
-<br><sub>使用合成测试数据生成的控制面板预览图，不包含真实 Kiro 凭据，也没有发起真实模型请求。</sub>
+<img src="docs/images/readme-hero.svg" width="100%" alt="Kiro Bridge 架构：Cursor 原生聊天与 Agent 经本地网关连接 Kiro API">
 </p>
 
 Kiro Bridge 是一款 Cursor 扩展，用于管理自己的 Kiro 账号，并将账号可用模型接入 Cursor 原生模型与 Agent 工作流。Cursor 继续承担编辑器和工具执行环境，Kiro 提供上游模型推理。
 
 ## 核心能力
+
+<p align="center">
+<img src="docs/images/account-panel.png" width="88%" alt="Kiro Bridge 账号管理面板预览">
+<br><sub>使用合成测试数据生成，不包含真实 Kiro 凭据，也没有发起真实模型请求。</sub>
+</p>
+
 
 - **原生模型路由**：发现 Kiro 可用模型、维护本地模型目录、切换账号和刷新模型。
 - **Cursor 原生 Agent 工作流**：在受支持的 Cursor 版本中保留原生文件、终端、审批和会话体验。
