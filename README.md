@@ -18,7 +18,7 @@ English · [简体中文](README.zh-CN.md)
 
 </div>
 
-> **Compatibility preview — v0.4.3.** The recorded 0.4.x development baseline is Cursor 3.28.7. The current Cursor 3.32.4 build no longer exposes four required internal integration anchors. Kiro Bridge detects this and refuses to patch the installation. Do not install or enable v0.4.3 on Cursor 3.32.4.
+> **Compatibility preview — v0.4.4.** The recorded 0.4.x development baseline is Cursor 3.28.7. The current Cursor 3.32.4 build no longer exposes four required internal integration anchors. Kiro Bridge detects this and refuses to patch the installation. Do not install or enable v0.4.4 on Cursor 3.32.4.
 
 <p align="center">
 <img src="docs/images/readme-hero.svg" width="100%" alt="Kiro Bridge architecture: Cursor native chat and Agent through a local gateway to Kiro APIs">
@@ -68,9 +68,9 @@ The extension runs locally. It does not require a hosted relay service.
 
 **v0.4.3 Preview** · VSIX + source archive
 
-- [GitHub Release v0.4.3](https://github.com/rizetngan/kiro-cursor-bridge/releases/tag/v0.4.3)
+- [GitHub Release v0.4.4](https://github.com/rizetngan/kiro-cursor-bridge/releases/tag/v0.4.4)
 - [All releases](https://github.com/rizetngan/kiro-cursor-bridge/releases)
-- [SHA-256 manifest](https://github.com/rizetngan/kiro-cursor-bridge/releases/download/v0.4.3/SHA256SUMS.txt)
+- [SHA-256 manifest](https://github.com/rizetngan/kiro-cursor-bridge/releases/download/v0.4.4/SHA256SUMS.txt)
 
 The v0.4.3 release is marked as a preview because Cursor 3.32.4 no longer matches the integration anchors expected by this build.
 
@@ -88,7 +88,7 @@ The patcher checks both <code>workbench.desktop.main.js</code> and <code>workben
 
 ## Quick start
 
-1. Download <code>kiro-cursor-bridge-0.4.3.vsix</code> from the [Release](https://github.com/rizetngan/kiro-cursor-bridge/releases/tag/v0.4.3).
+1. Download <code>kiro-cursor-bridge-0.4.4.vsix</code> from the [Release](https://github.com/rizetngan/kiro-cursor-bridge/releases/tag/v0.4.4).
 2. In Cursor, open **Extensions → … → Install from VSIX…** and select the file.
 3. Reload the Cursor window.
 4. Open **Kiro Bridge** from the Activity Bar or Command Palette.
@@ -187,3 +187,5 @@ First-party source code is licensed under [MPL-2.0](LICENSE). Original documenta
 ## Updates
 
 The extension checks stable releases after startup and every six hours. Use the **Check for Updates** command for a manual check. Confirm installation of a checksum-verified VSIX. If native integration is active, restore it and restart Cursor first; re-enable it only after compatibility checks in the new version. The extension ID and local credentials are unchanged.
+
+> **Update-enabled v0.4.4**: automatic release checks at startup and every six hours; confirm updates using the platform-specific flow. Compatibility preview, not a stable release.

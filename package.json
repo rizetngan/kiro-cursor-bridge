@@ -2,7 +2,7 @@
   "name": "kiro-cursor-bridge",
   "displayName": "Kiro Bridge · 原生模型中转",
   "description": "将 Kiro 模型接入 Cursor 原生聊天与 Agent 工作流，支持本地网关、工具调用和可恢复的原生适配。",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "publisher": "local-toolbox",
   "license": "MPL-2.0",
   "engines": {

@@ -1,0 +1,36 @@
+name: Release Kiro Bridge preview
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check version and syntax
+        run: |
+          node -e "if ('v'+require('./package.json').version !== process.env.GITHUB_REF_NAME) process.exit(1)"
+          node --check src/app.cjs
+          node --check src/release-update.cjs
+          python scripts/package.py
+      - uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          make_latest: false
+          fail_on_unmatched_files: true
+          files: |
+            outputs/*.vsix
+            outputs/*-source.zip
+            outputs/SHA256SUMS.txt
+          body: |
+            Compatibility preview: automatic stable-release detection and verified VSIX installation.
+            Existing Cursor compatibility limitations remain. Restore native integration before updating.
+            No new manual device acceptance was performed. This is not a stable release.

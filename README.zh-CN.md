@@ -68,9 +68,9 @@ flowchart LR
 
 **v0.4.3 Preview** · VSIX 安装包 + 完整源码包
 
-- [GitHub v0.4.3 发布页](https://github.com/rizetngan/kiro-cursor-bridge/releases/tag/v0.4.3)
+- [GitHub v0.4.4 发布页](https://github.com/rizetngan/kiro-cursor-bridge/releases/tag/v0.4.4)
 - [全部版本](https://github.com/rizetngan/kiro-cursor-bridge/releases)
-- [SHA-256 校验清单](https://github.com/rizetngan/kiro-cursor-bridge/releases/download/v0.4.3/SHA256SUMS.txt)
+- [SHA-256 校验清单](https://github.com/rizetngan/kiro-cursor-bridge/releases/download/v0.4.4/SHA256SUMS.txt)
 
 v0.4.3 标记为预览版：当前 Cursor 3.32.4 已不满足该版本的内部适配锚点要求。
 
@@ -88,7 +88,7 @@ v0.4.3 标记为预览版：当前 Cursor 3.32.4 已不满足该版本的内部�
 
 ## 快速开始
 
-1. 从 [GitHub Release](https://github.com/rizetngan/kiro-cursor-bridge/releases/tag/v0.4.3) 下载 <code>kiro-cursor-bridge-0.4.3.vsix</code>。
+1. 从 [GitHub Release](https://github.com/rizetngan/kiro-cursor-bridge/releases/tag/v0.4.4) 下载 <code>kiro-cursor-bridge-0.4.4.vsix</code>。
 2. 在 Cursor 中打开 **扩展 → … → 从 VSIX 安装…**，选择安装包。
 3. 重新加载 Cursor 窗口。
 4. 从活动栏或命令面板打开 **Kiro Bridge**。
@@ -182,3 +182,5 @@ npm run package
 ## 许可证
 
 本项目原创软件源代码采用 [MPL-2.0](LICENSE)，原创文档文字与示意图采用 [CC BY 4.0](CONTENT-LICENSE)。产品截图、标识及第三方材料不在内容授权范围内，第三方依赖见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本次调整之前的 Release 和 Tag 仍按原 MIT 条款授权。为保持既有扩展 ID 及用户本机 SecretStorage 命名空间，VS Code publisher 技术标识暂沿用原值；项目对外品牌、作者及版权署名统一为 Rizet Ngan。
+
+> **?????? v0.4.4**???????? 6 ?????????????????????????????????????
