@@ -181,4 +181,4 @@ See [Validation report](docs/validation.md) for the v0.4.3 test and compatibilit
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+First-party source code is licensed under [MPL-2.0](LICENSE). Original documentation text and diagrams are licensed under [CC BY 4.0](CONTENT-LICENSE). Product screenshots, logos and third-party materials are excluded. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Releases and tags predating this license change retain their original MIT terms. The VS Code publisher field is an extension namespace, not a copyright attribution; the copyright holder is Rizet Ngan.
