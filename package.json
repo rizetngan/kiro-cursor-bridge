@@ -4,7 +4,7 @@
   "description": "将 Kiro 模型接入 Cursor 原生聊天与 Agent 工作流，支持本地网关、工具调用和可恢复的原生适配。",
   "version": "0.4.3",
   "publisher": "local-toolbox",
-  "license": "MIT",
+  "license": "MPL-2.0",
   "engines": {
     "vscode": "^1.93.0"
   },
@@ -203,5 +203,6 @@
   },
   "devDependencies": {
     "@bufbuild/protobuf": "1.10.1"
-  }
+  },
+  "author": "Rizet Ngan"
 }
