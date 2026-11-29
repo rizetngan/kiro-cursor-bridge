@@ -181,4 +181,4 @@ npm run package
 
 ## 许可证
 
-MIT，详见 [LICENSE](LICENSE)。
+本项目原创软件源代码采用 [MPL-2.0](LICENSE)，原创文档文字与示意图采用 [CC BY 4.0](CONTENT-LICENSE)。产品截图、标识及第三方材料不在内容授权范围内，第三方依赖见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本次调整之前的 Release 和 Tag 仍按原 MIT 条款授权。VS Code 的 publisher 字段是扩展身份命名空间，不代表版权归属；本项目版权人为 Rizet Ngan。
