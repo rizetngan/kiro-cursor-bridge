@@ -1,5 +1,6 @@
 'use strict';
 const vscode = require('vscode');
+const {registerReleaseUpdates} = require('./release-update.cjs');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { randomBytes } = require('node:crypto');
@@ -286,6 +287,14 @@ async function activate(context) {
     needsRestore = state.repairRequired || (!server.enabled && state.hasAdapter && !state.upgradeRequired); refresh();
     if (server.enabled && (!state.patched || state.upgradeRequired)) await vscode.window.showInformationMessage('检测到 Cursor 原生适配需要升级或重新安装，请打开 Kiro Bridge 并重新启用。', '打开面板').then(choice => choice && vscode.commands.executeCommand('kiroBridge.open'));
   } catch (error) { log('compat_status_failed', { error: safeError(error) }); }
+  registerReleaseUpdates(context, {
+    repo: 'rizetngan/kiro-cursor-bridge', title: 'Kiro Bridge', command: 'kiroBridge.checkForUpdates',
+    asset: version => 'kiro-cursor-bridge-' + version + '.vsix',
+    ready: async () => {
+      const state = await compat.status();
+      return !connectionOperation && !server.enabled && !state.hasAdapter && !state.repairRequired;
+    }
+  });
   const timer = setInterval(async () => {
     if (!server.external || !server.enabled) return;
     try { const response = await fetch(`http://127.0.0.1:${port}/health`, { headers: { authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(2000) }); if (!response.ok) throw new Error('unavailable'); }

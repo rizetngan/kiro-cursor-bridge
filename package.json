@@ -89,6 +89,10 @@
       {
         "command": "kiroBridge.openSharedLog",
         "title": "Kiro Bridge：打开共享日志"
+      },
+      {
+        "command": "kiroBridge.checkForUpdates",
+        "title": "Kiro Bridge: Check for Updates"
       }
     ],
     "viewsContainers": {
