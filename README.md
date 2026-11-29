@@ -128,7 +128,7 @@ Import the JSON exported from your own Kiro account. The example below is a form
 ]
 ~~~
 
-Credentials are stored in Cursor SecretStorage. Do not commit real account JSON, tokens or diagnostic exports.
+Credentials are stored in the user's local Cursor SecretStorage. The sample values above are placeholders; tests use synthetic credentials. Real account JSON, tokens and diagnostic exports must never be committed or included in a release.
 
 ## Restore the original Cursor installation
 
@@ -157,7 +157,7 @@ Search queries are sent to the selected search provider. The default <code>engin
 
 ## Security
 
-- Kiro credentials use Cursor SecretStorage.
+- Kiro credentials are supplied by each user and stored only in local Cursor SecretStorage; no real account credentials are included in the repository or release packages.
 - The local gateway binds to <code>127.0.0.1</code> and requires a per-installation bearer token.
 - Local conversation history is encrypted with AES-256-GCM.
 - Logs and exported diagnostics redact credentials, email addresses and user-folder segments.
