@@ -21,13 +21,18 @@ English · [简体中文](README.zh-CN.md)
 > **Compatibility preview — v0.4.3.** The recorded 0.4.x development baseline is Cursor 3.28.7. The current Cursor 3.32.4 build no longer exposes four required internal integration anchors. Kiro Bridge detects this and refuses to patch the installation. Do not install or enable v0.4.3 on Cursor 3.32.4.
 
 <p align="center">
-<img src="docs/images/account-panel.png" width="96%" alt="Kiro Bridge account management panel">
-<br><sub>Control panel preview using synthetic fixture data. No real Kiro credentials or live model calls are used in this screenshot.</sub>
+<img src="docs/images/readme-hero.svg" width="100%" alt="Kiro Bridge architecture: Cursor native chat and Agent through a local gateway to Kiro APIs">
 </p>
 
 Kiro Bridge is a Cursor extension that connects your own Kiro account and exposes its available models through Cursor's native model and Agent workflow. Cursor remains the editor and tool host; Kiro provides the upstream model inference.
 
 ## Highlights
+
+<p align="center">
+<img src="docs/images/account-panel.png" width="88%" alt="Kiro Bridge account management panel preview">
+<br><sub>Control panel preview with synthetic fixture data — no real Kiro credentials or live model calls.</sub>
+</p>
+
 
 - **Native model routing** — discover Kiro models, keep a local model catalogue, switch accounts and refresh model availability.
 - **Cursor-native Agent workflow** — preserve Cursor's native file, terminal, approval and conversation experience on supported builds.
